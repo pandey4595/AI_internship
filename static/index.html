@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Scoring App</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #5A5AFD, #00C6FF);
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #222;
+    }
+
+    .container {
+      background: white;
+      width: 450px;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 12px;
+      font-size: 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      transition: 0.3s;
+      outline: none;
+      resize: none;
+    }
+
+    textarea:focus {
+      border-color: #5A5AFD;
+      box-shadow: 0 0 8px rgba(90, 90, 253, 0.4);
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      background: #5A5AFD;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4343e6;
+      transform: translateY(-2px);
+    }
+
+    #resultBox {
+      background: #f5f5ff;
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      border: 1px solid #ddd;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>AI Text Scoring</h1>
+    <textarea id="textInput" placeholder="Paste or type text here..."></textarea>
+    <button onclick="scoreText()">Score</button>
+
+    <div id="resultBox">Result will appear here...</div>
+  </div>
+
+  <script>
+  async function sendRequest() {
+  const input = document.getElementById("userInput").value;
+
+  try {
+    const response = await fetch("http://127.0.0.1:5000/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: input })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error("Server error: " + errorText);
+    }
+
+    const data = await response.json();
+    document.getElementById("output").innerText = data.prediction;
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("output").innerText = err.message;
+  }
+}
+
+
+  </script>
+
+</body>
+</html>
